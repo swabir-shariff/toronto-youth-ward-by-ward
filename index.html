@@ -234,10 +234,14 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-si
 .gap .glook{color:var(--ink-2)}
 
 /* ===== Design uplift: designed panels, hierarchy, graphics ===== */
-:root{ --shadow:0 10px 30px rgba(0,47,87,.10),0 2px 6px rgba(0,47,87,.07); --shadow-sm:0 3px 10px rgba(0,47,87,.08); --radius:14px; --cat0:#00427a; --cat1:#4a90c4; --cat2:#1f7a6d; --cat3:#c9a227; }
+:root{ --shadow:0 1px 2px rgba(0,47,87,.05),0 6px 18px rgba(0,47,87,.06); --shadow-sm:0 1px 2px rgba(0,47,87,.05); --radius:14px; --cat0:#00427a; --cat1:#4a90c4; --cat2:#1f7a6d; --cat3:#c9a227; } /* Mirror-quiet (Dec 2026): flatter surfaces, borders do the work */
 
 body{ background:var(--bg-2); }
 .wrap{ padding:22px 20px 72px; }
+/* ===== Mirror house framing (Dec 2026): quiet top bar + footer line. Palette, type and data colours unchanged. ===== */
+.mirrorbar{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;align-items:baseline;padding:0 2px 10px;font-size:12.5px;color:var(--ink-2);border-bottom:1px solid var(--line);margin-bottom:16px}
+.mirrorbar strong{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-deep)}
+.mirrorfoot{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 .eyebrow{ display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); background:var(--blue-soft); border:1px solid var(--line); border-radius:999px; padding:5px 12px; margin:0 0 10px; }
 header.top{ background:var(--bg); color:var(--ink); border:1px solid var(--line); border-top:6px solid var(--blue-deep); border-radius:18px; padding:38px 38px 26px; box-shadow:var(--shadow); margin-top:6px; }
 header.top h1{ color:var(--blue-deep); font-size:clamp(34px,5.4vw,50px); font-weight:800; letter-spacing:-.015em; }
@@ -481,10 +485,16 @@ details.catgroup[open] .catchev{transform:rotate(180deg)}
   .gapgroup-h{font-size:16px;margin-top:22px;padding-top:16px}
   .placeseg .segtxt{display:none}
 }
+/* ===== Mirror-quiet reveal (Dec 2026): sections fade in gently as they enter view. No-JS and reduced-motion safe. ===== */
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <div class="wrap">
+<div class="mirrorbar"><strong>A Mirror project</strong><span>The data explorer behind <em>The State of Youth in Toronto</em></span></div>
 <header class="top">
   <h1>Toronto Youth, Ward by Ward</h1>
   <p class="lede">Youth programs and services in each of Toronto&rsquo;s 25 wards — who pays, who runs them — set against need: young people living there, children in low income, and Neighbourhood Improvement Areas, the places the City targets for extra investment.</p>
@@ -826,6 +836,7 @@ details.catgroup[open] .catchev{transform:rotate(180deg)}
 </div>
 <footer>
   Sources: City of Toronto Community Funding Unit grant lists (2024.EC17.3 App. 5; 2023.EC7.3 Apps. B &amp; 3; 2025 Community Funding App. 3) and its 2024 Impact Report; Ontario Trillium Foundation grant data, fiscal 2021&ndash;2026; Canada Summer Jobs lists (2024&ndash;2026) and federal YESS agreement disclosures; United Way Greater Toronto disbursements; Toronto Open Data (2021 Census Ward Profiles; Neighbourhood Improvement Areas; facilities; ward boundaries); Toronto Public Library; Wellbeing Toronto directories, checked against current sources. Every ward listing links to its source. Councillors: City Clerk&rsquo;s official 2026 election results.
+<p class="mirrorfoot">A Mirror project. This explorer is the data behind <em>The State of Youth in Toronto</em>, a Mirror Reflection &mdash; the record, kept plain: what is published, where it sits, and what is missing.</p>
 </footer>
 </div>
 
@@ -1932,6 +1943,14 @@ renderBars();
 renderPaired();
 renderFindings();
 initCountUp();
+
+/* Mirror-quiet reveal: static sections fade in as they enter view. */
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var els=document.querySelectorAll('.viz,.caveats,.panel-find,.tblpanel,.gapspanel,.compwrap');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){el.classList.add('reveal');io.observe(el);});
+})();
 
 </script>
 </body>
